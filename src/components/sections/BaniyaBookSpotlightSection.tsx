@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { products } from "@/data/products";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
+import { FadeIn } from "@/components/ui/MotionPrimitives";
 import { BaniyaBookMockup } from "@/components/visuals/BaniyaBookMockup";
 
 export function BaniyaBookSpotlightSection() {
@@ -18,7 +19,7 @@ export function BaniyaBookSpotlightSection() {
 
       <Container className="relative">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
+          <FadeIn direction="left" className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3.5 py-1 font-mono text-xs font-medium uppercase tracking-wider text-sky-300">
               Product Under Vedaant Software Technology
             </div>
@@ -84,11 +85,11 @@ export function BaniyaBookSpotlightSection() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-          </div>
+          </FadeIn>
 
-          <div className="lg:col-span-6">
+          <FadeIn direction="right" delay={0.1} className="lg:col-span-6">
             <BaniyaBookMockup />
-          </div>
+          </FadeIn>
         </div>
       </Container>
     </section>

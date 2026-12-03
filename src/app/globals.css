@@ -90,6 +90,36 @@ h4,
   animation: pulse-beam 2.8s ease-in-out infinite;
 }
 
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translate(-50%, 0px) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(-48%, 14px) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-glow-drift {
+  animation: glow-drift 9s ease-in-out infinite;
+}
+
+@keyframes subtle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtle-float 7s ease-in-out infinite;
+}
+
 /* Subtle dot matrix for light technical sections */
 .bg-arch-dots-light {
   background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);

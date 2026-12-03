@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
+import { FadeIn } from "@/components/ui/MotionPrimitives";
 
 interface CtaBannerSectionProps {
   headline?: string;
@@ -18,7 +19,8 @@ export function CtaBannerSection({
   return (
     <section className="bg-white py-16 lg:py-20">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-[#070D1A] px-6 py-12 text-white shadow-navy-panel sm:px-12 sm:py-16">
+        <FadeIn>
+          <div className="relative overflow-hidden rounded-3xl bg-[#070D1A] px-6 py-12 text-white shadow-navy-panel sm:px-12 sm:py-16">
           <div className="bg-arch-grid-dark absolute inset-0 opacity-60" aria-hidden="true" />
           <div
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-600/20 blur-3xl"
@@ -49,6 +51,7 @@ export function CtaBannerSection({
             </div>
           </div>
         </div>
+        </FadeIn>
       </Container>
     </section>
   );

@@ -30,12 +30,34 @@ const heroTabs: Array<{ id: HeroTabId; label: string }> = [
   { id: "product", label: "03. Baniya Book" },
 ];
 
+function AnimatedDataConnector() {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <div className="relative my-1.5 flex h-5 justify-center" aria-hidden="true">
+      <div className="h-full w-px bg-gradient-to-b from-sky-400/70 to-blue-500/70" />
+      {!prefersReducedMotion ? (
+        <motion.span
+          className="absolute top-0 h-1.5 w-1.5 rounded-full bg-sky-300 shadow-[0_0_8px_rgba(56,189,248,0.9)]"
+          animate={{ y: [0, 14, 0], opacity: [0.2, 1, 0.2] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+        />
+      ) : null}
+    </div>
+  );
+}
+
 export function HeroArchitectureVisual() {
   const [activeTab, setActiveTab] = useState<HeroTabId>("architecture");
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div className="relative mx-auto w-full max-w-xl">
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.65, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+      className="relative mx-auto w-full max-w-xl"
+    >
       {/* Multi-tone ambient backlight */}
       <div
         className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-blue-600/25 via-sky-400/15 to-indigo-500/15 blur-3xl"
@@ -44,11 +66,11 @@ export function HeroArchitectureVisual() {
 
       {/* Subtle architectural frame corners */}
       <div
-        className="pointer-events-none absolute -inset-2 rounded-[1.5rem] border border-sky-400/10"
+        className="pointer-events-none absolute -inset-2 rounded-[1.5rem] border border-sky-400/15"
         aria-hidden="true"
       />
 
-      <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0A1222]/95 p-4 shadow-navy-panel backdrop-blur-md sm:p-6">
+      <div className="animate-subtle-float relative overflow-hidden rounded-2xl border border-white/15 bg-[#0A1222]/95 p-4 shadow-navy-panel backdrop-blur-md sm:p-6">
         {/* Top window bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div className="flex items-center gap-2">
@@ -61,16 +83,16 @@ export function HeroArchitectureVisual() {
           </div>
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" aria-hidden="true" />
             Modular & Scalable
           </span>
         </div>
 
-        {/* Interactive Mode Switcher */}
+        {/* Interactive Mode Switcher with sliding pill */}
         <div
           role="tablist"
           aria-label="Explore engineering blueprint views"
-          className="mt-4 grid grid-cols-3 gap-1.5 rounded-xl border border-white/10 bg-slate-950/70 p-1"
+          className="mt-4 grid grid-cols-3 gap-1.5 rounded-xl border border-white/10 bg-slate-950/75 p-1"
         >
           {heroTabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -82,31 +104,44 @@ export function HeroArchitectureVisual() {
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  "rounded-lg px-2 py-2 font-mono text-[11px] font-medium transition-all cursor-pointer sm:text-xs",
-                  isActive
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "text-slate-400 hover:bg-white/5 hover:text-slate-200"
+                  "relative rounded-lg px-2 py-2 font-mono text-[11px] font-medium transition-colors cursor-pointer sm:text-xs",
+                  isActive ? "text-white" : "text-slate-400 hover:text-slate-200"
                 )}
               >
-                {tab.label}
+                {isActive ? (
+                  <motion.span
+                    layoutId="hero-tab-pill"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 380, damping: 30 }
+                    }
+                    className="absolute inset-0 rounded-lg bg-blue-600 shadow-sm"
+                  />
+                ) : null}
+                <span className="relative z-10">{tab.label}</span>
               </button>
             );
           })}
         </div>
 
         {/* Panel content */}
-        <div className="mt-4 min-h-[304px]">
+        <div className="mt-4 min-h-[308px]">
           <AnimatePresence mode="wait">
             {activeTab === "architecture" ? (
               <motion.div
                 key="architecture"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.22 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               >
                 {/* Layer 1 */}
-                <div className="rounded-xl border border-white/10 bg-slate-950/75 p-4 transition-colors hover:border-sky-400/30">
+                <motion.div
+                  whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                  transition={{ duration: 0.18 }}
+                  className="rounded-xl border border-white/10 bg-slate-950/75 p-4 transition-colors hover:border-sky-400/35"
+                >
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-wider text-sky-300">
                       <Globe className="h-4 w-4" aria-hidden="true" />
@@ -124,15 +159,16 @@ export function HeroArchitectureVisual() {
                       </div>
                     ))}
                   </div>
-                </div>
+                </motion.div>
 
-                {/* Animated connector */}
-                <div className="my-1.5 flex justify-center" aria-hidden="true">
-                  <div className="animate-beam-pulse h-4 w-px bg-gradient-to-b from-sky-400 to-blue-500" />
-                </div>
+                <AnimatedDataConnector />
 
                 {/* Layer 2 */}
-                <div className="rounded-xl border border-blue-500/35 bg-gradient-to-br from-blue-950/50 to-slate-950/80 p-4">
+                <motion.div
+                  whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                  transition={{ duration: 0.18 }}
+                  className="rounded-xl border border-blue-500/35 bg-gradient-to-br from-blue-950/50 to-slate-950/80 p-4 transition-colors hover:border-blue-400/55"
+                >
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-wider text-white">
                       <Code2 className="h-4 w-4 text-sky-400" aria-hidden="true" />
@@ -158,16 +194,17 @@ export function HeroArchitectureVisual() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
-                {/* Animated connector */}
-                <div className="my-1.5 flex justify-center" aria-hidden="true">
-                  <div className="animate-beam-pulse h-4 w-px bg-gradient-to-b from-blue-500 to-emerald-400" />
-                </div>
+                <AnimatedDataConnector />
 
                 {/* Layer 3 */}
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  <div className="rounded-xl border border-white/10 bg-slate-950/75 p-3.5">
+                  <motion.div
+                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                    transition={{ duration: 0.18 }}
+                    className="rounded-xl border border-white/10 bg-slate-950/75 p-3.5 transition-colors hover:border-sky-400/35"
+                  >
                     <div className="flex items-center gap-2 font-display text-xs font-semibold text-white">
                       <Database className="h-4 w-4 text-sky-400" aria-hidden="true" />
                       Structured Data
@@ -175,8 +212,12 @@ export function HeroArchitectureVisual() {
                     <p className="mt-1 font-mono text-[11px] text-slate-400">
                       MySQL & MongoDB schemas
                     </p>
-                  </div>
-                  <div className="rounded-xl border border-white/10 bg-slate-950/75 p-3.5">
+                  </motion.div>
+                  <motion.div
+                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                    transition={{ duration: 0.18 }}
+                    className="rounded-xl border border-white/10 bg-slate-950/75 p-3.5 transition-colors hover:border-emerald-400/35"
+                  >
                     <div className="flex items-center gap-2 font-display text-xs font-semibold text-white">
                       <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
                       Maintainable Code
@@ -184,7 +225,7 @@ export function HeroArchitectureVisual() {
                     <p className="mt-1 font-mono text-[11px] text-slate-400">
                       Built for long-term growth
                     </p>
-                  </div>
+                  </motion.div>
                 </div>
               </motion.div>
             ) : null}
@@ -192,10 +233,10 @@ export function HeroArchitectureVisual() {
             {activeTab === "capabilities" ? (
               <motion.div
                 key="capabilities"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.22 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 className="grid grid-cols-1 gap-3 sm:grid-cols-2"
               >
                 {[
@@ -222,9 +263,11 @@ export function HeroArchitectureVisual() {
                 ].map((item) => {
                   const Icon = item.icon;
                   return (
-                    <div
+                    <motion.div
                       key={item.title}
-                      className="rounded-xl border border-white/10 bg-slate-950/75 p-4 transition-colors hover:border-sky-400/35"
+                      whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+                      transition={{ duration: 0.18 }}
+                      className="rounded-xl border border-white/10 bg-slate-950/75 p-4 transition-colors hover:border-sky-400/40"
                     >
                       <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-sky-400/20 bg-sky-400/10 text-sky-300">
                         <Icon className="h-4 w-4" aria-hidden="true" />
@@ -235,7 +278,7 @@ export function HeroArchitectureVisual() {
                       <p className="mt-1 text-xs leading-relaxed text-slate-400">
                         {item.desc}
                       </p>
-                    </div>
+                    </motion.div>
                   );
                 })}
 
@@ -257,10 +300,10 @@ export function HeroArchitectureVisual() {
             {activeTab === "product" ? (
               <motion.div
                 key="product"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-                transition={{ duration: 0.22 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-col justify-between space-y-4 rounded-xl border border-sky-400/20 bg-slate-950/80 p-5"
               >
                 <div>
@@ -324,6 +367,6 @@ export function HeroArchitectureVisual() {
           </AnimatePresence>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
